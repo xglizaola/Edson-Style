@@ -1,0 +1,783 @@
+/* =========================================
+   1. RESET Y ESTILOS GLOBALES
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333333;
+  padding-top: 90px;
+}
+
+/* =========================================
+   2. HEADER Y NAVEGACIÓN
+   ========================================= */
+header {
+  background-color: #ffffff;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: transform 0.4s ease-in-out, background-color 0.3s ease;
+}
+
+.logo {
+  font-family: "Georgia", serif;
+  font-size: 26px;
+  color: #d4af37;
+  letter-spacing: 2px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  max-height: 75px;
+  margin-right: 60px;
+  transition: max-height 0.3s ease;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  max-height: 50px;
+  opacity: 1;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #555555;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #d4af37;
+}
+
+header.header-oculto .nav-links {
+    max-height: 0; 
+    opacity: 0; 
+    
+    padding-top: 0;
+    margin-top: 0;
+    border-top-color: transparent;
+  }
+
+header.header-oculto {
+  padding-bottom: 10px;
+}
+
+/* =========================================
+   3. SECCIÓN HERO (PORTADA TRÍPTICO)
+   ========================================= */
+.hero {
+  height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-1,
+.hero-bg-2,
+.hero-bg-3 {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 1;
+}
+
+.hero-bg-1 {
+  left: 0;
+  width: 33.33%;
+  background-image: url("img/bk1.png");
+}
+
+.hero-bg-2 {
+  left: 33.33%;
+  width: 33.34%;
+  background-image: url("img/bk2.png");
+}
+
+.hero-bg-3 {
+  left: 66.67%;
+  width: 33.33%;
+  background-image: url("img/bk3.png");
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.5);
+  z-index: 3;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+}
+
+.hero h1 {
+  font-size: 4.5rem;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  color: #1a1a1a;
+}
+
+.hero p {
+  font-size: 1.4rem;
+  color: #555555;
+  margin-bottom: 45px;
+  font-weight: 300;
+}
+
+.btn-reservar {
+  padding: 16px 50px;
+  background-color: transparent;
+  border: 2px solid #333333;
+  color: #333333;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.btn-reservar:hover {
+  background-color: #333333;
+  color: #ffffff;
+}
+
+/* =========================================
+   4. SECCIÓN CORTES E INFORMACIÓN (TARJETAS)
+   ========================================= */
+.seccion-cortes {
+  padding: 100px 50px;
+  background-color: #ffffff;
+}
+
+.contenedor-titulos {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.contenedor-titulos h2 {
+  font-size: 2.5rem;
+  color: #1a1a1a;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.linea-dorada {
+  width: 60px;
+  height: 3px;
+  background-color: #d4af37;
+  margin: 0 auto 20px auto;
+}
+
+.contenedor-titulos p {
+  color: #777777;
+  font-size: 1.1rem;
+}
+
+.grid-cortes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Tarjeta unificada */
+.tarjeta-corte {
+  background-color: #f9f9f9;
+  padding-bottom: 25px;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.tarjeta-corte:hover {
+  transform: scale(1.04);
+  z-index: 10;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.contenedor-imagen {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.contenedor-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  border-radius: 8px 8px 0 0;
+}
+
+.tarjeta-corte h3 {
+  font-size: 1.3rem;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tarjeta-corte p {
+  font-size: 0.95rem;
+  color: #666666;
+  line-height: 1.6;
+  padding: 0 20px;
+}
+
+/* =========================================
+   5. SECCIÓN PRECIOS (MENÚ)
+   ========================================= */
+.seccion-precios {
+  padding: 100px 50px;
+  background-color: #f9f9f9;
+}
+
+.contenedor-menu {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.columna-menu {
+  flex: 1;
+  min-width: 300px;
+}
+
+.titulo-categoria {
+  font-size: 1.5rem;
+  color: #1a1a1a;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+}
+
+.item-precio {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 25px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.item-precio:hover {
+  transform: scale(1.03);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.nombre-servicio {
+  font-size: 1.1rem;
+  color: #333333;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.linea-puntos {
+  flex-grow: 1;
+  border-bottom: 2px dotted #cccccc;
+  margin: 0 15px;
+  position: relative;
+  top: -6px;
+}
+
+.precio-servicio {
+  font-size: 1.3rem;
+  color: #d4af37;
+  font-weight: bold;
+}
+
+
+/* =========================================
+   CALENDARIO DE RESERVA
+   ========================================= */
+.seccion-reserva {
+  padding: 100px 50px;
+  background-color: #f9f9f9;
+}
+
+.seccion-reserva .contenedor-titulos h2 span {
+  color: #d4af37;
+}
+
+.reserva-demo {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.calendario-demo {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 28px 32px 22px;
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.09);
+}
+
+.calendario-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  color: #1a1a1a;
+}
+
+.calendario-cabecera h3 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.calendario-icono {
+  color: #d4af37;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.calendario-flechas {
+  display: flex;
+  gap: 18px;
+  margin-left: auto;
+  color: #1a1a1a;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.calendario-dias-semana,
+.calendario-dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+
+.calendario-dias-semana {
+  margin-bottom: 12px;
+  color: #555555;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.calendario-dias {
+  row-gap: 7px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.dia {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  border-radius: 50%;
+  color: #333333;
+  font-size: 0.98rem;
+}
+
+.dia.otro-mes {
+  color: #aaaaaa;
+}
+
+.dia.seleccionado {
+  background: #d4af37;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 3px 9px rgba(212, 175, 55, 0.25);
+}
+
+.horarios-demo {
+  padding-top: 17px;
+}
+
+.horarios-demo h4 {
+  margin-bottom: 14px;
+  text-align: center;
+  color: #333333;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.horarios-demo h4 span {
+  margin-right: 7px;
+  color: #d4af37;
+  font-size: 1.25rem;
+}
+
+.lista-horas-demo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hora-demo {
+  padding: 9px 8px;
+  border: 1px solid #bdbdbd;
+  border-radius: 20px;
+  color: #333333;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+
+.hora-demo.activa {
+  border-color: #d4af37;
+  background: #d4af37;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.hora-demo.ocupada {
+  border-color: #dedede;
+  background: #e9e9e9;
+  color: #aaaaaa;
+}
+
+.hora-demo.ocupada b {
+  margin-left: 5px;
+  font-weight: 400;
+}
+
+.confirmar-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: #d4af37;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.whatsapp-demo-icono {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.nota-demo {
+  margin-top: 13px;
+  color: #888888;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .seccion-reserva {
+    padding: 65px 15px;
+  }
+
+  .reserva-demo {
+    padding: 0;
+  }
+
+  .calendario-demo {
+    padding: 23px 17px 18px;
+  }
+
+  .calendario-cabecera h3 {
+    font-size: 1.2rem;
+  }
+
+  .calendario-dias-semana {
+    font-size: 0.72rem;
+  }
+
+  .dia {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+
+  .lista-horas-demo {
+    gap: 8px;
+  }
+
+  .hora-demo {
+    padding: 9px 5px;
+    font-size: 0.88rem;
+  }
+}
+
+/* =========================================
+   6. SECCIÓN UBICACIÓN
+   ========================================= */
+.seccion-ubicacion {
+  padding: 100px 50px;
+  background-color: #ffffff;
+}
+
+.contenedor-ubicacion {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.mapa-interactivo {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eee;
+}
+
+.info-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.bloque-info h3 {
+  font-size: 1.2rem;
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.bloque-info p {
+  color: #555;
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+.lista-horarios {
+  list-style: none;
+}
+
+.lista-horarios li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  color: #444;
+}
+
+.lista-horarios li span:first-child {
+  font-weight: bold;
+}
+
+.cerrado {
+  color: #d9534f;
+  font-weight: bold;
+}
+
+/* =========================================
+   7. FOOTER
+   ========================================= */
+.site-footer {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  padding: 80px 50px 20px 50px;
+}
+
+.footer-contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 50px;
+  border-bottom: 1px solid #333333;
+  padding-bottom: 40px;
+}
+
+.footer-columna h4 {
+  color: #d4af37;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.footer-logo {
+  font-family: "Georgia", serif;
+  font-size: 1.8rem;
+  color: #d4af37;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.footer-columna.marca p {
+  color: #a0a0a0;
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+.footer-columna.enlaces ul {
+  list-style: none;
+}
+
+.footer-columna.enlaces ul li {
+  margin-bottom: 12px;
+}
+
+.footer-columna.enlaces ul li a {
+  color: #a0a0a0;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-columna.enlaces ul li a:hover {
+  color: #ffffff;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-links a {
+  color: #a0a0a0;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.social-links a:hover {
+  color: #d4af37;
+  transform: translateX(5px);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 25px;
+}
+
+.footer-bottom p {
+  color: #666666;
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   8. COMPONENTES EXTRA (Botón WhatsApp)
+   ========================================= */
+.btn-whatsapp {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #25d366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+  z-index: 999;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+  transform: scale(1.1) translateY(-5px);
+  box-shadow: 0 15px 30px rgba(37, 211, 102, 0.6);
+}
+
+/* =========================================
+   9. UTILIDADES (Animaciones JS)
+   ========================================= */
+.oculto-scroll {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.mostrar-scroll {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   ESTILOS PARA REDES SOCIALES EN HERO
+   ========================================= */
+
+.hero-socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px; 
+    margin-top: 120px;
+}
+
+.hero-socials a {
+    background-color: #1a1a1a; 
+    color: #ffffff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+
+.hero-socials a:hover {
+    background-color: #d4af37;
+    color: #1a1a1a;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+}
